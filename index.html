@@ -172,6 +172,18 @@ details{margin:10px 0;border-radius:18px;background:var(--card);border:1px solid
 .sf-hint{font-size:11px;color:var(--mut);margin:0 2px 10px}
 .fn #nxb{display:none!important}
 @media(max-width:360px){.set-filter-row{grid-template-columns:1fr}}
+
+/* Saved questions: subject folders */
+.sf-cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.sf-cat-btn{display:flex;align-items:center;gap:9px;min-height:58px;padding:11px 12px;border:1.5px solid var(--bd);border-radius:15px;background:var(--card);color:var(--tx);font:700 14px var(--f);cursor:pointer;text-align:left}
+.sf-cat-btn span{font-size:21px}.sf-cat-btn.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 13%,var(--card2));box-shadow:0 0 0 1px var(--pri) inset}
+.sf-label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut);margin:13px 0 7px}
+.sf-folder-card{display:flex;gap:13px;align-items:center;padding:15px;margin:10px 0;cursor:pointer}
+.sf-folder-ico{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 13%,var(--card2));font-size:22px;flex:none}
+.sf-folder-card .sf-folder-meta{flex:1;min-width:0}.sf-folder-card b{display:block;font:800 15px var(--h)}.sf-folder-card small{display:block;color:var(--mut);margin-top:4px}.sf-folder-card em{font-style:normal;font-size:22px;color:var(--mut)}
+.sf-empty{padding:22px 16px;text-align:center;color:var(--mut);line-height:1.6}
+.sf-remove{margin-top:12px;color:var(--bad)!important}
+@media(max-width:380px){.sf-cat-btn{padding:9px;font-size:13px}.sf-cat-btn span{font-size:18px}}
 </style><style>@media(min-width:1000px){.qset-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}.qset-questions{min-width:0}.qset-nav{display:block;position:sticky;top:92px;max-height:calc(100vh - 108px);overflow:auto;padding:14px;background:var(--card2);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}.qset-nav-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:11px}.qset-nav-head b{font:800 11px var(--f);letter-spacing:.12em}.qset-nav-head small{color:var(--mut);font-size:11px;white-space:nowrap}.qset-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.qset-grid button{height:38px;border-radius:10px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);font:800 13px var(--f);cursor:pointer}.qset-grid button:hover{border-color:var(--pri)}.qset-grid button:active{transform:scale(.94)}.qset-grid button.done{background:color-mix(in srgb,var(--ok) 16%,var(--card2));color:var(--ok);border-color:var(--ok)}.qset-grid button.wrong{background:color-mix(in srgb,var(--bad) 14%,var(--card2));color:var(--bad);border-color:var(--bad)}.qset-grid button.cur{outline:2px solid var(--pri);outline-offset:1px}.qset-legend{display:grid;gap:6px;margin-top:12px;color:var(--mut);font-size:11px;font-weight:700}.qset-legend span{display:flex;align-items:center;gap:7px}.qset-legend i{width:10px;height:10px;border-radius:3px;background:var(--bd)}.qset-legend i.done{background:var(--ok)}.qset-legend i.wrong{background:var(--bad)}}@media(max-width:999px){.qset-nav{display:none}}</style><style>@media(min-width:1000px){#v{max-width:1260px;margin:0 auto;padding:30px 44px 120px}.hdr{max-width:1260px;margin:0 auto;padding:10px 44px 8px}}@media(min-width:1700px){#v,.hdr{max-width:1420px}.qset-layout{max-width:1100px;margin-left:auto;margin-right:auto}}.qimg{display:block;max-width:100%;height:auto;margin:8px 0 14px;mix-blend-mode:multiply}.oband{display:block;max-width:100%;height:auto;margin:4px 0 8px;mix-blend-mode:multiply}.ob4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ob4 .opt{justify-content:center;margin:4px 0;padding:11px 6px}.ob4 .opt:after{display:none}.eimg{display:block;max-width:100%;height:auto;margin:6px 0;mix-blend-mode:multiply}[data-th=d] .qimg,[data-th=d] .oband,[data-th=d] .eimg,[data-th=a] .qimg,[data-th=a] .oband,[data-th=a] .eimg{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}.ds .ds{margin-left:14px}.di.su{font-weight:700}.sh{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:14px 16px;border-radius:22px;background:var(--card);border:1px solid var(--bd);cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent}.sh:active{transform:scale(.985)}.sh u{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:var(--bd);font-size:24px;text-decoration:none;flex:none}.sh b{display:block;font-size:17px}.sh small{display:block;margin-top:2px;opacity:.65;font-size:12px}.sh em{margin-left:auto;font-style:normal;font-size:24px;opacity:.55;transition:.25s}.sh.o em{transform:rotate(90deg)}.sh.o{border-color:var(--pri)}.shb{padding:10px 0 2px}.lk>#ab,.lk>#hw{display:block!important;z-index:130}</style>
 <style id="railway-channel-popup-fix">
 /* Match the Railway header channel placement */
@@ -247,6 +259,90 @@ var _sv;function save(){clearTimeout(_sv);_sv=setTimeout(function(){ls('cgl_s1',
 var SUBSET={},SUBS=[],SX={},GOF={};
 D.forEach(function(s,i){if(!SUBSET[s.sub]){SUBSET[s.sub]=[];SX[s.sub]=SUBS.length;SUBS.push(s.sub)}SUBSET[s.sub].push(i)});
 GROUPS.forEach(function(g,i){g.subs.forEach(function(s){GOF[s]=i})});
+/* ---------- saved question folders ---------- */
+var SAVED_CATEGORIES=[
+ {id:'math',label:'Math',icon:'➗',subject:0},
+ {id:'reasoning',label:'Reasoning',icon:'🧠',subject:1},
+ {id:'gk',label:'GK',icon:'🌏',subject:2},
+ {id:'english',label:'English',icon:'📝',subject:3}
+];
+var SAVE_DLG=null;
+function savedCatForSet(ci){
+ var set=D[ci],gi=set?GOF[set.sub]:undefined,g=gi===undefined?null:GROUPS[gi],si=g?g.su:-1;
+ var c=SAVED_CATEGORIES[si];return c?c.id:'gk';
+}
+function savedCatInfo(id){for(var i=0;i<SAVED_CATEGORIES.length;i++)if(SAVED_CATEGORIES[i].id===id)return SAVED_CATEGORIES[i];return SAVED_CATEGORIES[0]}
+function savedMeta(k){
+ var v=S.s[k];
+ if(v&&typeof v==='object'&&v.cat&&v.folder)return{cat:v.cat,folder:v.folder};
+ return{cat:savedCatForSet(+String(k).split('.')[0]),folder:'Unsorted'};
+}
+function migrateSavedFolders(){
+ if(!S.s||typeof S.s!=='object')S.s={};
+ var changed=false;
+ Object.keys(S.s).forEach(function(k){
+  var v=S.s[k];
+  if(!v)return;
+  if(!(v&&typeof v==='object'&&v.cat&&v.folder)){
+   var meta={cat:savedCatForSet(+String(k).split('.')[0]),folder:'Unsorted'};
+   S.s[k]=meta;changed=true;
+  }
+ });
+ if(!S.sf||typeof S.sf!=='object')S.sf={cat:'math',folder:''};
+ if(changed)save();
+}
+migrateSavedFolders();
+function savedFolderNames(cat){
+ var found={};Object.keys(S.s).forEach(function(k){if(!S.s[k])return;var m=savedMeta(k);if(m.cat===cat)found[m.folder]=1});
+ return Object.keys(found).sort(function(a,b){return a.localeCompare(b)});
+}
+function savedRefs(cat,folder){
+ return refsWhere(function(ci,q){var k=ci+'.'+q.n;if(!S.s[k])return false;var m=savedMeta(k);return m.cat===cat&&m.folder===folder});
+}
+function savedCategoryCount(cat){
+ var n=0,folders={};Object.keys(S.s).forEach(function(k){if(!S.s[k])return;var m=savedMeta(k);if(m.cat===cat){n++;folders[m.folder]=1}});
+ return{questions:n,folders:Object.keys(folders).length};
+}
+function folderOptionHtml(cat,selected){
+ var names=savedFolderNames(cat),h='<option value="">Choose an existing folder</option>';
+ names.forEach(function(n){h+='<option value="'+esc(n)+'"'+(n===selected?' selected':'')+'>'+esc(n)+'</option>'});
+ return h;
+}
+function openSaveDialog(k){
+ var old=S.s[k]?savedMeta(k):null,ci=+String(k).split('.')[0],cat=old?old.cat:savedCatForSet(ci);
+ if(!savedCatInfo(cat))cat=savedCatForSet(ci);
+ var preferred=old?old.folder:((S.sf&&S.sf.cat===cat)?(S.sf.folder||''):'');
+ SAVE_DLG={key:k,cat:cat};
+ var h='<p class="sm mut">Choose a main subject, then select an existing folder or create a new one.</p><div class="sf-cat-grid" id="sfCats">';
+ SAVED_CATEGORIES.forEach(function(c){h+='<button type="button" class="sf-cat-btn'+(c.id===cat?' on':'')+'" data-scat="'+c.id+'"><span>'+c.icon+'</span><b>'+c.label+'</b></button>'});
+ h+='</div><label class="sf-label" for="sfExisting">EXISTING FOLDER</label><select class="in" id="sfExisting">'+folderOptionHtml(cat,preferred)+'</select>';
+ h+='<label class="sf-label" for="sfNewFolder">OR CREATE A NEW FOLDER</label><input class="in" id="sfNewFolder" maxlength="48" placeholder="e.g. Geometry, Trigonometry, Polity…">';
+ h+='<p class="sm mut" style="margin-top:8px">Your folder will be remembered. Next time, choose it from Existing Folder instead of typing again.</p>';
+ if(old)h+='<button type="button" class="pbtn sf-remove" data-g="@sremove:'+encodeURIComponent(k)+'">Remove this question from Saved</button>';
+ h+='<button type="button" class="btn" style="width:100%;margin-top:14px" data-g="@ssave">Save in folder</button>';
+ mdl(old?'⭐ Organize saved question':'⭐ Save question in a folder',h,'Save',null);
+}
+function refreshSavedList(){
+ if(cur.v==='list'&&cur.a&&cur.a.savedFolder){cur.a.refs=savedRefs(cur.a.savedFolder.cat,cur.a.savedFolder.folder);cur.a.shown=Math.max(40,cur.a.shown||40);vList(cur.a)}
+ else rerender();
+}
+function vSavedCats(){
+ $('ttl').textContent='Saved';var h='<div class="back" data-g="@bk">‹ Back</div><div class="gr"><small class="mut">Your organized question bank</small><h1>Saved Questions</h1></div><p class="sm mut" style="margin:0 2px 12px">Choose a subject to open its folders.</p>';
+ SAVED_CATEGORIES.forEach(function(c){var x=savedCategoryCount(c.id);h+='<div class="card sf-folder-card" data-g="savedcat:'+c.id+'"><div class="sf-folder-ico">'+c.icon+'</div><div class="sf-folder-meta"><b>'+c.label+'</b><small>'+x.folders+' folders · '+x.questions+' questions</small></div><em>›</em></div>'});
+ $('v').innerHTML=h;
+}
+function vSavedFolders(cat){
+ var c=savedCatInfo(cat),names=savedFolderNames(c.id),h='<div class="back" data-g="@bk">‹ Back</div><div class="gr"><small class="mut">Saved Questions</small><h1>'+c.icon+' '+c.label+' Folders</h1></div>';
+ if(!names.length)h+='<div class="card sf-empty">No folders here yet.<br>Open any question, tap ☆, choose '+esc(c.label)+' and create your first folder.</div>';
+ names.forEach(function(n){var r=savedRefs(c.id,n);h+='<div class="card sf-folder-card" data-g="savedfolder:'+c.id+':'+encodeURIComponent(n)+'"><div class="sf-folder-ico">📁</div><div class="sf-folder-meta"><b>'+esc(n)+'</b><small>'+r.length+' saved '+(r.length===1?'question':'questions')+'</small></div><em>›</em></div>'});
+ $('v').innerHTML=h;
+}
+function openSavedFolder(cat,folder){
+ var r=savedRefs(cat,folder);if(!r.length){toast('This folder is empty');return}
+ var c=savedCatInfo(cat);
+ go('list',{title:c.label+' · '+folder,sub:'',refs:r,flt:'all',virtual:true,shown:40,savedFolder:{cat:cat,folder:folder}},false);
+}
+
 function Qg(ci,qi){return D[ci].qs[qi]}
 function sh(s,g){return g&&g.subs.length===1?g.n:(SN[s]||s)}
 function zero(){return{n:0,d:0,c:0,w:0}}
@@ -267,13 +363,13 @@ function ap(){var c=P[TH.m]||P.l;R.setAttribute('data-th',TH.m);for(var k in c)R
 function toast(t){var e=$('ts');e.textContent=t;e.classList.add('on');clearTimeout(window._t);window._t=setTimeout(function(){e.classList.remove('on')},1600)}
 /* ---------- navigation ---------- */
 var NAV=[],cur={v:'home',a:null},QZ=null,tmr=null,FD=null,MC={src:'all',n:25,time:-1,neg:1},WS={t:'words',q:''},GQ='';
-var TOPV={home:1,group:1,sub:1,stats:1,mockcfg:1,excfg:1,fccfg:1,gr:1,grc:1,wb:1};
+var TOPV={home:1,group:1,sub:1,stats:1,mockcfg:1,excfg:1,fccfg:1,gr:1,grc:1,wb:1,savedcats:1,savedfolders:1};
 function go(v,a,top){if(top)NAV=[];else{cur.y=window.scrollY;NAV.push(cur)}show(v,a)}
 function openOv(){return $('md').classList.contains('on')||$('sr').classList.contains('on')||$('pp').classList.contains('on')||$('dw').classList.contains('on')&&!B.classList.contains('dsk')||$('ab').classList.contains('on')||$('hw').classList.contains('on')||$('sh').classList.contains('on')}
 function closeOv(){if($('md').classList.contains('on')){mclose();return true}if($('sr').classList.contains('on')){$('sr').classList.remove('on');return true}if($('pp').classList.contains('on')){pp(0);return true}if($('sh').classList.contains('on')){$('sh').classList.remove('on');return true}if($('ab').classList.contains('on')||$('hw').classList.contains('on')){xp();return true}if($('dw').classList.contains('on')&&innerWidth<1000){dr(0);return true}return false}
 function back(){if(closeOv())return;stopT();var p=NAV.pop();if(p)show(p.v,p.a,p.y);else if(cur.v!=='home')show('home',null,0)}
-var TTL={home:'SSC PYQ Master',group:'',sub:'',list:'',quiz:'Quiz',result:'Result',mockcfg:'Mock Test',excfg:'Exam Wise',stats:'My Stats',fccfg:'Flashcards',fc:'Flashcards',gr:'Grammar Rules',grc:'Grammar',wb:'Word Bank'};
-function show(v,a,y){cur={v:v,a:a};stopT();dr(0);pp(0);$('sr').classList.remove('on');var f={home:vHome,group:vGroup,sub:vSub,list:vList,quiz:vQuiz,result:vResult,mockcfg:vMock,excfg:vExamWise,stats:vStats,fccfg:vFcCfg,fc:vFc,gr:vGr,grc:vGrc,wb:vWb}[v];$('v').classList.remove('vin');void $('v').offsetWidth;f(a);$('v').classList.add('vin');
+var TTL={home:'SSC PYQ Master',group:'',sub:'',list:'',quiz:'Quiz',result:'Result',mockcfg:'Mock Test',excfg:'Exam Wise',stats:'My Stats',fccfg:'Flashcards',fc:'Flashcards',gr:'Grammar Rules',grc:'Grammar',wb:'Word Bank',savedcats:'Saved Questions',savedfolders:'Saved Folders'};
+function show(v,a,y){cur={v:v,a:a};stopT();dr(0);pp(0);$('sr').classList.remove('on');var f={home:vHome,group:vGroup,sub:vSub,list:vList,quiz:vQuiz,result:vResult,mockcfg:vMock,excfg:vExamWise,stats:vStats,fccfg:vFcCfg,fc:vFc,gr:vGr,grc:vGrc,wb:vWb,savedcats:vSavedCats,savedfolders:vSavedFolders}[v];$('v').classList.remove('vin');void $('v').offsetWidth;f(a);$('v').classList.add('vin');
 $('dk').style.display=TOPV[v]?'grid':'none';var fn=$('fnv');fn.style.display=v==='home'?'none':'flex';fn.classList.toggle('up',!!TOPV[v]);$('nxb').style.display=v==='list'?'':'none';$('cn').classList.toggle('on',v==='list'||v==='quiz');if(TTL[v])$('ttl').textContent=TTL[v];
 document.querySelectorAll('.dock>div[data-d2]').forEach(function(d){d.classList.toggle('on',d.dataset.d2===v)});window.scrollTo(0,y||0);uc()}
 /* ---------- home ---------- */
@@ -328,7 +424,7 @@ function buildExamWiseIndex(){
  EW_INDEX=index;
  EW_EXAMS=Object.keys(exams).sort(function(a,b){return a.localeCompare(b)});
 }
-function ewMeta(exam,subject,topic){
+function ewMeta(exam,subject,topic,year){
  var su={},tp={},yr={},count=0;
  if(!exam)return{subjects:[],topics:[],years:[],count:0};
  EW_INDEX.forEach(function(x){
@@ -338,6 +434,7 @@ function ewMeta(exam,subject,topic){
   if(x.gi>=0)tp[x.gi]=1;
   if(topic!=='all'&&String(x.gi)!==String(topic))return;
   if(x.y)yr[x.y]=1;
+  if(year&&year!=='all'&&x.y!==year)return;
   count++;
  });
  return{
@@ -352,10 +449,10 @@ function vExamWise(a){
  if(a&&typeof a==='object')EW_STATE=a;
  var st=EW_STATE;
  if(!st||typeof st!=='object')st=EW_STATE={exam:'',subject:'all',topic:'all',year:'all'};
- var meta=ewMeta(st.exam,st.subject,st.topic);
- if(st.subject!=='all'&&meta.subjects.indexOf(String(st.subject))<0){st.subject='all';st.topic='all';st.year='all';meta=ewMeta(st.exam,st.subject,st.topic)}
- if(st.topic!=='all'&&meta.topics.indexOf(String(st.topic))<0){st.topic='all';st.year='all';meta=ewMeta(st.exam,st.subject,st.topic)}
- if(st.year!=='all'&&meta.years.indexOf(String(st.year))<0){st.year='all';meta=ewMeta(st.exam,st.subject,st.topic)}
+ var meta=ewMeta(st.exam,st.subject,st.topic,st.year);
+ if(st.subject!=='all'&&meta.subjects.indexOf(String(st.subject))<0){st.subject='all';st.topic='all';st.year='all';meta=ewMeta(st.exam,st.subject,st.topic,st.year)}
+ if(st.topic!=='all'&&meta.topics.indexOf(String(st.topic))<0){st.topic='all';st.year='all';meta=ewMeta(st.exam,st.subject,st.topic,st.year)}
+ if(st.year!=='all'&&meta.years.indexOf(String(st.year))<0){st.year='all';meta=ewMeta(st.exam,st.subject,st.topic,st.year)}
  var h='<div class="back" data-g="@bk">‹ Back</div><div class="gr"><small class="mut">Find exact questions from the SSC question bank</small><h1>Exam Wise</h1></div>';
  h+='<div class="examwise-card"><div class="examwise-head"><div class="examwise-icon">🎯</div><div><b>Build your question set</b><small>Choose an exam first. Subject, topic and year are optional.</small></div></div><div class="ew-grid">';
  h+='<div class="ew-field"><label class="fl" for="ewExam">EXAM · REQUIRED</label><select class="in" id="ewExam" required><option value="">Choose exam</option>'+EW_EXAMS.map(function(x){return '<option value="'+esc(x)+'"'+(st.exam===x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div>';
@@ -434,7 +531,7 @@ function fcDraw(){var c=FD.deck[FD.i];$('v').innerHTML='<div class="qh"><div cla
 function fmark(yes){var c=FD.deck[FD.i];if(yes){S.fc[c.k]=1;FD.kn++}else delete S.fc[c.k];save();if(FD.i<FD.deck.length-1){FD.i++;fcDraw();window.scrollTo(0,0)}else{toast('🎉 Deck finished — '+FD.kn+' known');back()}}
 /* ---------- collections ---------- */
 function openWrong(){var r=refsWhere(function(ci,q){var a=S.a[ci+'.'+q.n];return a!==undefined&&a!==q.a});if(!r.length){toast('🎉 No wrong answers to revise yet');return}go('list',{title:'Revise Wrong',sub:'',refs:r,flt:'all',virtual:true,shown:40})}
-function openSaved(){var r=refsWhere(function(ci,q){return !!S.s[ci+'.'+q.n]});if(!r.length){toast('⭐ Nothing saved yet — tap ☆ on a question');return}go('list',{title:'Saved questions',sub:'',refs:r,flt:'all',virtual:true,shown:40})}
+function openSaved(){go('savedcats',null,true)}
 /* ---------- stats ---------- */
 function vStats(){var t=allSt(),acc=pct(t.c,t.d),i,d,h='<div class="gr"><small class="mut">Analytics</small><h1>Your progress</h1></div><div class="card tdy">'+ga(acc,'Accuracy',fmt(t.c)+' of '+fmt(t.d),'var(--pri)')+ga(pct(t.d,t.n),'Coverage',fmt(t.d)+' of '+fmt(t.n),'var(--p2)')+ga(Math.min(100,Math.round(streak()/30*100)),'Streak',streak()+' days','var(--acc)')+'<div class="cdw">'+(t.d?'Keep going — every question counts!':'Answer your first question to see stats here')+'</div></div>';
 var days=Object.keys(S.days).filter(function(k){return S.days[k]>0}).length,sv=Object.keys(S.s).filter(function(k){return S.s[k]}).length,nt=Object.keys(S.nt).length;
@@ -473,7 +570,7 @@ function fs(){try{if(!document.fullscreenElement)R.requestFullscreen();else docu
 var _ok=null;function mdl(title,body,okl,fn){$('mt2').textContent=title;$('mb2').innerHTML=body;$('mok').textContent=okl||'Save';$('mok').style.display=fn?'':'none';_ok=fn;$('md').classList.add('on')}function mclose(){$('md').classList.remove('on');_ok=null}
 function noteDlg(k){mdl('📝 Your note','<textarea class="in" id="nt" rows="4" placeholder="Write a note for this question…">'+esc(S.nt[k]||'')+'</textarea>'+(S.nt[k]?'<button class="pbtn" style="margin-top:8px" data-g="@ndel:'+k+'">Delete note</button>':''),'Save',function(){var v=$('nt').value.trim();if(v)S.nt[k]=v;else delete S.nt[k];save();rerender()})}
 function repDlg(k){var o=['Wrong answer key','Typo / unclear text','Missing figure or options','Other'];mdl('🚩 Report this question','<div class="chs" id="rp">'+o.map(function(x,i){return '<button data-rp="'+i+'" class="'+(i===0?'on':'')+'">'+x+'</button>'}).join('')+'</div>'+(S.fl[k]?'<button class="pbtn" style="margin-top:10px" data-g="@rdel:'+k+'">Remove flag</button>':''),'Flag it',function(){var s=document.querySelector('#rp .on');S.fl[k]=s?s.textContent:o[0];save();toast('🚩 Flagged — thanks!');rerender()})}
-function rerender(){if(cur.v==='list'){var y=window.scrollY;vList(cur.a);window.scrollTo(0,y)}else if(cur.v==='quiz')lq()}
+function rerender(){if(cur.v==='list'){if(cur.a&&cur.a.savedFolder)cur.a.refs=savedRefs(cur.a.savedFolder.cat,cur.a.savedFolder.folder);var y=window.scrollY;vList(cur.a);window.scrollTo(0,y)}else if(cur.v==='quiz')lq()}
 function goalDlg(){mdl('🎯 Daily goal','<input class="in" id="gi" type="number" min="5" max="500" value="'+S.goal+'"><p class="sm mut" style="margin-top:8px">How many questions do you want to solve each day?</p>','Save',function(){var v=+$('gi').value;if(v>=1){S.goal=Math.min(500,v);save();show(cur.v,cur.a,window.scrollY)}})}
 function examDlg(){mdl('⏳ Exam date','<input class="in" id="ei" type="date" value="'+esc(S.exam)+'"><p class="sm mut" style="margin-top:8px">We’ll count down the days for you.</p>','Save',function(){S.exam=$('ei').value;save();show(cur.v,cur.a,window.scrollY)})}
 function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.speak(u)}catch(e){toast('Audio not supported here')}}
@@ -493,6 +590,9 @@ if(k==='@ab')pof('ab');else if(k==='@hw')pof('hw');else if(k==='@x')xp();else if
 else if(k==='@sr'){dr(0);$('sr').classList.add('on');$('si').value='';srch('');setTimeout(function(){$('si').focus()},80)}
 else if(k==='@goal')goalDlg();else if(k==='@exam')examDlg();else if(k==='@ewapply')applyExamWise();else if(k==='@mc')mclose();else if(k==='@mok'){var f=_ok;mclose();if(f)f()}
 else if(k==='@ndel'){delete S.nt[a];save();mclose();rerender()}else if(k==='@rdel'){delete S.fl[a];save();mclose();rerender()}
+else if(k==='@ssave'){if(!SAVE_DLG)return;var typed=$('sfNewFolder').value.trim(),chosen=typed||$('sfExisting').value;if(!chosen){toast('Choose an existing folder or enter a new folder name');return}var saveKey=SAVE_DLG.key,saveCat=SAVE_DLG.cat;S.s[saveKey]={cat:saveCat,folder:chosen};S.sf={cat:saveCat,folder:chosen};save();mclose();toast('⭐ Saved in '+savedCatInfo(saveCat).label+' / '+chosen);refreshSavedList()}
+else if(k==='@sremove'){var sk=decodeURIComponent(a);delete S.s[sk];save();mclose();toast('Removed from Saved');refreshSavedList()}
+else if(k==='savedcat')go('savedfolders',a,false);else if(k==='savedfolder'){var z=a.indexOf(':');if(z>-1)openSavedFolder(a.slice(0,z),decodeURIComponent(a.slice(z+1)))}
 else if(k==='@more'){cur.a.shown=(cur.a.shown||40)+40;var y=window.scrollY;vList(cur.a);window.scrollTo(0,y)}
 else if(k==='@rst'){var t=cur.a;if(!t.refs.length)return;mdl('↺ Reset this list?','<p>Your answers for these '+t.refs.length+' questions will be cleared. Saved questions and notes stay.</p>','Reset',function(){t.refs.forEach(function(r){delete S.a[r[0]+'.'+Qg(r[0],r[1]).n]});save();vList(t);toast('Reset done')})}
 else if(k==='@lquiz'){var r=fltRefs(cur.a).map(function(i){return cur.a.refs[i]});if(!r.length){toast('No questions match these filters');return}startQuiz(r,cur.a.title,{})}
@@ -518,12 +618,13 @@ if(c=t.closest('[data-jump]')){var nav=c.closest('.qset-nav');if(nav){nav.queryS
 if(c=t.closest('[data-o]')){var p=c.dataset.o.split(',');answer(+p[0],+p[1],+p[2]);return}
 if(c=t.closest('[data-qnav]')){QZ.i=+c.dataset.qnav;lq();window.scrollTo(0,0);return}
 if(c=t.closest('[data-q]')){qpick(+c.dataset.q);return}
-if(c=t.closest('[data-s]')){var k=c.dataset.s;if(S.s[k])delete S.s[k];else S.s[k]=1;save();toast(S.s[k]?'⭐ Saved':'Removed from saved');c.textContent=S.s[k]?'★':'☆';return}
+if(c=t.closest('[data-s]')){openSaveDialog(c.dataset.s);return}
 if(c=t.closest('[data-n]')){noteDlg(c.dataset.n);return}
 if(c=t.closest('[data-r]')){repDlg(c.dataset.r);return}
 if(c=t.closest('[data-v]')){var q=c.dataset.v.split(','),qq=Qg(+q[0],+q[1]);speak(qq.q.join('. ').replace(/[«»⟦⟧]/g,'')+'. '+qq.o.map(function(o,j){return 'Option '+'ABCD'[j]+'. '+o}).join('. '));return}
 if(c=t.closest('[data-v2]')){speak(c.dataset.v2);return}
 if(c=t.closest('[data-rp]')){document.querySelectorAll('#rp button').forEach(function(b){b.classList.toggle('on',b===c)});return}
+if(c=t.closest('[data-scat]')){if(!SAVE_DLG)return;SAVE_DLG.cat=c.dataset.scat;document.querySelectorAll('#sfCats [data-scat]').forEach(function(b){b.classList.toggle('on',b===c)});var sf=$('sfExisting');if(sf){var prev=(S.sf&&S.sf.cat===SAVE_DLG.cat)?(S.sf.folder||''):'';sf.innerHTML=folderOptionHtml(SAVE_DLG.cat,prev)}return}
 if(c=t.closest('[data-f]')){cur.a.flt=c.dataset.f;vList(cur.a);return}
 if(c=t.closest('[data-wt]')){WS.t=c.dataset.wt;vWb();return}
 if(c=t.closest('[data-mc]')){var m=c.dataset.mc.split(':');if(m[0]==='n')MC.n=+m[1];else if(m[0]==='t')MC.time=+m[1];else if(m[0]==='neg')MC.neg=MC.neg?0:1;vMock();return}
