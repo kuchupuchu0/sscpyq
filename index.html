@@ -190,7 +190,9 @@ details{margin:10px 0;border-radius:18px;background:var(--card);border:1px solid
 .joinbar{display:flex;justify-content:flex-end;align-items:center;margin:1px 0 5px;padding:0 2px}
 /* Full-screen channel popup: the previous CGL patch had only button/card overrides */
 #joinGate{position:fixed;inset:0;z-index:999999;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(3,10,18,.72);backdrop-filter:blur(7px);color:#fff}
-#joinGate .jg{width:min(390px,100%);text-align:center;padding:24px 20px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#0b1a27;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+#joinGate .jg{position:relative;width:min(390px,100%);text-align:center;padding:30px 20px 24px;border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#0b1a27;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+#joinGate .joinClose{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:700 23px/1 system-ui;cursor:pointer;z-index:2}
+#joinGate .joinClose:active{transform:scale(.92)}
 #joinGate .ji{font-size:54px;margin-bottom:12px}
 #joinGate h2{font:800 25px var(--h);margin:0 0 10px}
 #joinGate p{opacity:.75;line-height:1.6;font-size:14px;margin:8px 0 18px}
@@ -212,7 +214,7 @@ details{margin:10px 0;border-radius:18px;background:var(--card);border:1px solid
 <div class="rv"><div class="abs">What I’m doing</div><div class="tlv"><div><b>🎯 The goal</b><span>Crack a government job and help as many aspirants as I can along the way.</span></div><div><b>🛠️ The build</b><span>Free PYQ practice for SSC exams — CGL, CHSL, CPO, MTS, Stenographer and more.</span></div><div><b>📡 The community</b><span>A Telegram channel where every new file lands first. Come practise with us.</span></div></div></div>
 <div class="rv"><div class="abs">Words I live by</div><div class="abq"><div>“Small steps, every single day.”</div><div>“Make it simple. Make it free. Make it useful.”</div><div>“Consistency beats talent when talent gets lazy.”</div><div>“Learn. Build. Share. Repeat.”</div></div></div>
 <div class="rv"><div class="abs">Inside this app</div><div class="abx"><span>⏱️ Mock tests</span><span>♻️ Revise wrong</span><span>🃏 Flashcards</span><span>🔍 Search</span><span>⭐ Saved</span><span>📝 Notes</span><span>🔊 Listen</span><span>📊 Stats</span><span>🌙 4 themes</span></div></div>
-<div class="rv"><div class="abs">Say hello</div><div class="soc"><a href="#">Telegram</a><a href="#">YouTube</a><a href="#">Instagram</a></div></div></div></div>
+<div class="rv"><div class="abs">Say hello</div><div class="soc"><a href="https://t.me/VMEANTS" target="_blank" rel="noopener noreferrer">Telegram</a><a href="#">YouTube</a><a href="#">Instagram</a></div></div></div></div>
 
 <div class="pgx" id="hw"><div class="pgi"><div class="pgb"><button class="pbtn" data-g="@x">← Back</button><b>HOW TO USE</b></div>
 <div class="hero" style="margin-bottom:14px"><p>QUICK GUIDE</p><h2>Get the most out of this app</h2><p>Tap a section to open it.</p></div>
@@ -415,10 +417,11 @@ function buildExamWiseIndex(){
   var qs=rawQs(ci);
   for(var qi=0;qi<qs.length;qi++){
    var q=qs[qi],e=tagExam(q.tag);
-   if(!e)continue;
    var y=tagYear(q.tag);
+   /* Keep every question in the index. Questions without a clear exam tag
+      appear under All Exams, but never get assigned to a guessed exam. */
    index.push({ci:ci,qi:qi,e:e,y:y,si:si,gi:gi===undefined?-1:gi});
-   exams[e]=1;
+   if(e)exams[e]=1;
   }
  });
  EW_INDEX=index;
@@ -428,7 +431,7 @@ function ewMeta(exam,subject,topic,year){
  var su={},tp={},yr={},count=0;
  if(!exam)return{subjects:[],topics:[],years:[],count:0};
  EW_INDEX.forEach(function(x){
-  if(x.e!==exam)return;
+  if(exam!=='all'&&x.e!==exam)return;
   if(x.si>=0)su[x.si]=1;
   if(subject!=='all'&&String(x.si)!==String(subject))return;
   if(x.gi>=0)tp[x.gi]=1;
@@ -455,11 +458,11 @@ function vExamWise(a){
  if(st.year!=='all'&&meta.years.indexOf(String(st.year))<0){st.year='all';meta=ewMeta(st.exam,st.subject,st.topic,st.year)}
  var h='<div class="back" data-g="@bk">‹ Back</div><div class="gr"><small class="mut">Find exact questions from the SSC question bank</small><h1>Exam Wise</h1></div>';
  h+='<div class="examwise-card"><div class="examwise-head"><div class="examwise-icon">🎯</div><div><b>Build your question set</b><small>Choose an exam first. Subject, topic and year are optional.</small></div></div><div class="ew-grid">';
- h+='<div class="ew-field"><label class="fl" for="ewExam">EXAM · REQUIRED</label><select class="in" id="ewExam" required><option value="">Choose exam</option>'+EW_EXAMS.map(function(x){return '<option value="'+esc(x)+'"'+(st.exam===x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div>';
+ h+='<div class="ew-field"><label class="fl" for="ewExam">EXAM · REQUIRED</label><select class="in" id="ewExam" required><option value="">Choose exam</option><option value="all"'+(st.exam==='all'?' selected':'')+'>All Exams</option>'+EW_EXAMS.map(function(x){return '<option value="'+esc(x)+'"'+(st.exam===x?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div>';
  h+='<div class="ew-field"><label class="fl" for="ewSubject">SUBJECT</label><select class="in" id="ewSubject"'+(!st.exam?' disabled':'')+'><option value="all">All Subjects</option>'+meta.subjects.map(function(x){return '<option value="'+x+'"'+(String(st.subject)===String(x)?' selected':'')+'>'+esc(SUBJ[+x].n)+'</option>'}).join('')+'</select></div>';
  h+='<div class="ew-field"><label class="fl" for="ewTopic">TOPIC</label><select class="in" id="ewTopic"'+(!st.exam?' disabled':'')+'><option value="all">All Topics</option>'+meta.topics.map(function(x){return '<option value="'+x+'"'+(String(st.topic)===String(x)?' selected':'')+'>'+esc(GROUPS[+x].n)+'</option>'}).join('')+'</select></div>';
  h+='<div class="ew-field"><label class="fl" for="ewYear">YEAR</label><select class="in" id="ewYear"'+(!st.exam?' disabled':'')+'><option value="all">All Years</option>'+meta.years.map(function(x){return '<option value="'+esc(x)+'"'+(String(st.year)===String(x)?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></div>';
- h+='</div><div class="ew-count" id="ewCount">'+(st.exam?fmt(meta.count)+' questions match the current filters.':'Choose an exam to load its available subjects, topics and years.')+'</div><button class="btn ew-apply" data-g="@ewapply"'+(!st.exam?' disabled':'')+'>Show Questions →</button></div>';
+ h+='</div><div class="ew-count" id="ewCount">'+(st.exam?(fmt(meta.count)+' questions match the current filters.'):'Choose an exam or All Exams to load available subjects, topics and years.')+'</div><button class="btn ew-apply" data-g="@ewapply"'+(!st.exam?' disabled':'')+'>Show Questions →</button></div>';
  h+='<p class="sm mut" style="margin:8px 2px 0">All Subjects, All Topics and All Years are selected by default. You can narrow the results using any of these filters.</p>';
  $('v').innerHTML=h;
  $('ewExam').onchange=function(){EW_STATE={exam:this.value,subject:'all',topic:'all',year:'all'};cur.a=EW_STATE;vExamWise(EW_STATE)};
@@ -476,14 +479,14 @@ function applyExamWise(){
  st.exam=exam;st.subject=subject;st.topic=topic;st.year=year;
  var refs=[];
  EW_INDEX.forEach(function(x){
-  if(x.e!==exam)return;
+  if(exam!=='all'&&x.e!==exam)return;
   if(subject!=='all'&&String(x.si)!==String(subject))return;
   if(topic!=='all'&&String(x.gi)!==String(topic))return;
   if(year!=='all'&&x.y!==year)return;
   refs.push([x.ci,x.qi]);
  });
  if(!refs.length){toast('No questions found for this combination');return}
- var parts=[exam];
+ var parts=[exam==='all'?'All Exams':exam];
  if(subject!=='all')parts.push(SUBJ[+subject].n);
  if(topic!=='all')parts.push(GROUPS[+topic].n);
  if(year!=='all')parts.push(year);
@@ -581,8 +584,8 @@ if(q.length>2&&!IDXD)h+='<div style="opacity:.7">Searching questions… '+Math.r
 /* ---------- lock ---------- */
 function lock(){ls('ssc_rem',null);xp();dr(0);$('sr').classList.remove('on');mclose();B.classList.add('lk');$('pi').value='';$('er').textContent='';window.scrollTo(0,0)}
 var rem=ls('ssc_rem_pref')==='0'?0:1;$('rem').classList.toggle('on',!!rem);
-function un(){var p=$('pi');if(p.value.trim().toLowerCase()==='kuchupuchu'){if(rem)ls('ssc_rem',Date.now());else ls('ssc_rem',null);B.classList.remove('lk');$('er').textContent='';go('home',null,true);if(!ls('cgl_f64_gate_done'))setTimeout(showJoinGate,260)}else{$('er').textContent='That code isn’t right. Please try again.';var f=$('lf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');p.focus();p.select()}}
-function showJoinGate(){var old=$('joinGate');if(old)old.remove();var gate=document.createElement('div');gate.id='joinGate';gate.innerHTML='<div class="jg"><div class="ji">📢</div><h2>Join F64 Telegram Channel</h2><p>Open the F64 channel to stay connected with study updates.</p><div class="joinBtns"><a class="joinBtn" id="joinF64" data-channel="f64" href="https://t.me/F64STUDYSS" target="_blank" rel="noopener noreferrer">F64 Channel ↗</a></div><button class="continueBtn" id="joinedBtn">I’ve joined — Continue</button><div class="hint" id="joinHint">Open the F64 channel first. Continue will appear after you open it.</div></div>';document.body.appendChild(gate);var opened=false,jb=$('joinedBtn');var jf=$('joinF64');jf.addEventListener('click',function(){opened=true;jb.classList.add('ready');$('joinHint').textContent='F64 channel opened. Return here and tap Continue.'});jb.onclick=function(){if(opened){ls('cgl_f64_gate_done','1');gate.remove()}}}
+function un(){var p=$('pi');if(p.value.trim().toLowerCase()==='kuchupuchu'){if(rem)ls('ssc_rem',Date.now());else ls('ssc_rem',null);B.classList.remove('lk');$('er').textContent='';go('home',null,true);if(!ls('cgl_f64_gate_done')&&!ls('cgl_f64_gate_dismissed'))setTimeout(showJoinGate,260)}else{$('er').textContent='That code isn’t right. Please try again.';var f=$('lf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');p.focus();p.select()}}
+function showJoinGate(){var old=$('joinGate');if(old)old.remove();var gate=document.createElement('div');gate.id='joinGate';gate.innerHTML='<div class="jg"><button type="button" class="joinClose" id="closeJoinGate" aria-label="Close popup">×</button><div class="ji">📢</div><h2>Join F64 Telegram Channel</h2><p>Open the F64 channel to stay connected with study updates.</p><div class="joinBtns"><a class="joinBtn" id="joinF64" data-channel="f64" href="https://t.me/F64STUDYSS" target="_blank" rel="noopener noreferrer">F64 Channel ↗</a></div><button class="continueBtn" id="joinedBtn">I’ve joined — Continue</button><div class="hint" id="joinHint">Open the F64 channel first. Continue will appear after you open it.</div></div>';document.body.appendChild(gate);var opened=false,jb=$('joinedBtn'),cb=$('closeJoinGate');var jf=$('joinF64');cb.onclick=function(){ls('cgl_f64_gate_dismissed','1');gate.remove()};jf.addEventListener('click',function(){opened=true;jb.classList.add('ready');$('joinHint').textContent='F64 channel opened. Return here and tap Continue.'});jb.onclick=function(){if(opened){ls('cgl_f64_gate_done','1');ls('cgl_f64_gate_dismissed',null);gate.remove()}}}
 
 /* ---------- events ---------- */
 function act(g,el){var p=g.split(':'),k=p[0],a=p.slice(1).join(':');
@@ -602,7 +605,7 @@ else if(k==='@qnx')qnext();else if(k==='@review'){go('list',{title:'Review · '+
 else if(k==='@retry'){if(QZ.mock)mstart();else startQuiz(QZ.refs.slice(),QZ.title,{})}
 else if(k==='excfg')go('excfg',{exam:'',subject:'all',topic:'all',year:'all'});else if(k==='@mstart')mstart();else if(k==='@fstart')fstart();else if(k==='@funk'){FD_unk=!FD_unk;$('funk').classList.toggle('on',FD_unk)}
 else if(k==='@flip')$('fcc').classList.toggle('f');else if(k==='@fyes')fmark(1);else if(k==='@fno')fmark(0);else if(k==='@wfc')wfc();
-else if(k==='@reset')mdl('Start fresh?','<p>This clears all answers, saved questions, notes, stats, exam date, daily goal, display settings and remembered sign-in on this device. The app will return to its first-open screen.</p>','Reset everything',function(){S={a:{},s:{},nt:{},fl:{},fc:{},days:{},last:null,goal:25,exam:''};clearTimeout(_sv);ls('cgl_s1',JSON.stringify(S));ls('ssc_rem',null);ls('ssc_rem_pref',null);rem=1;$('rem').classList.add('on');ls('rw_dwoff',null);ls('cgl_f64_gate_done',null);TH={m:'l',fz:1,b:0};B.classList.remove('desk-collapsed');ap();syncMenu();lock();toast('Everything reset')})
+else if(k==='@reset')mdl('Start fresh?','<p>This clears all answers, saved questions, notes, stats, exam date, daily goal, display settings and remembered sign-in on this device. The app will return to its first-open screen.</p>','Reset everything',function(){S={a:{},s:{},nt:{},fl:{},fc:{},days:{},last:null,goal:25,exam:''};clearTimeout(_sv);ls('cgl_s1',JSON.stringify(S));ls('ssc_rem',null);ls('ssc_rem_pref',null);rem=1;$('rem').classList.add('on');ls('rw_dwoff',null);ls('cgl_f64_gate_done',null);ls('cgl_f64_gate_dismissed',null);TH={m:'l',fz:1,b:0};B.classList.remove('desk-collapsed');ap();syncMenu();lock();toast('Everything reset')})
 else if(k==='home')go('home',null,true);else if(k==='stats')go('stats',null,true);else if(k==='mock')go('mockcfg',null,true);else if(k==='fcfg')go('fccfg',null,true);else if(k==='wrong'){NAV=[];cur={v:'home',a:null};openWrong()}else if(k==='saved'){NAV=[];cur={v:'home',a:null};openSaved()}
 else if(k==='gr')go('gr',null,true);else if(k==='wb')go('wb',null,true);else if(k==='grc')go('grc',+a);
 else if(k==='grp'){var g=GROUPS[+a];if(g.subs.length===1)go('sub',SX[g.subs[0]]);else go('group',+a)}
@@ -637,5 +640,5 @@ $('ub').onclick=un;$('pi').onkeydown=function(e){if(e.key==='Enter')un()};$('pi'
 /* ---------- init ---------- */
 var sw='';[['l','Light','#e8f3f0'],['d','Dark','#0c1b26'],['a','AMOLED','#000'],['e','Eye','#efe6cf']].forEach(function(x){sw+='<button data-m="'+x[0]+'"><i style="background:'+x[2]+';border:2px solid var(--bd)"></i>'+x[1]+'</button>'});$('sw').innerHTML=sw;
 try{if(ls('rw_dwoff')==='1')B.classList.add('desk-collapsed')}catch(e){}bd();ap();show('home',null,0);syncMenu();window.addEventListener('resize',function(){syncMenu();if(cur.v==='list'){var need=innerWidth>=1000,has=!!document.querySelector('.qset-nav');if(need!==has){var y=window.scrollY;vList(cur.a);window.scrollTo(0,y)}}else if(cur.v==='quiz')renderQuizNav()});
-var _r2=+ls('ssc_rem');if(_r2&&Date.now()-_r2<30*864e5){B.classList.remove('lk');if(!ls('cgl_f64_gate_done'))setTimeout(showJoinGate,400)}
+var _r2=+ls('ssc_rem');if(_r2&&Date.now()-_r2<30*864e5){B.classList.remove('lk');if(!ls('cgl_f64_gate_done')&&!ls('cgl_f64_gate_dismissed'))setTimeout(showJoinGate,400)}
 </script></body></html>
